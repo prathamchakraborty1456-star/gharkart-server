@@ -11,8 +11,9 @@ app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 app.use(express.json());
 
-// Auth OTP Route
-app.use('/api/orders', require('./routes/orders'));
+// Auth OTP & Cashfree Orders Routes
+   app.use('/api/auth', require('./routes/auth'));
+   app.use('/api/orders', require('./routes/orders'));
 
 app.get('/health', (req, res) => res.json({ status: 'Gharkart API Live' }));
 
