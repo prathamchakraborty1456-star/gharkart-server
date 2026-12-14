@@ -11,9 +11,11 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 app.use(express.json());
 
-// Auth OTP & Cashfree Orders Routes
+// Auth OTP, Cashfree Orders, Admin & Shipping Routes
    app.use('/api/auth', require('./routes/auth'));
- app.use('/api/admin', require('./routes/admin'));
+   app.use('/api/orders', require('./routes/orders'));
+   app.use('/api/admin', require('./routes/admin'));
+   app.use('/api/shipping', require('./routes/shipping'));
 
 app.get('/health', (req, res) => res.json({ status: 'Gharkart API Live' }));
 
