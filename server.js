@@ -13,7 +13,7 @@ app.use(express.json());
 
 // Auth OTP & Cashfree Orders Routes
    app.use('/api/auth', require('./routes/auth'));
-   app.use('/api/orders', require('./routes/orders'));
+ app.use('/api/admin', require('./routes/admin'));
 
 app.get('/health', (req, res) => res.json({ status: 'Gharkart API Live' }));
 
